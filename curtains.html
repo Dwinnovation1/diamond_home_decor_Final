@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designer Curtains | Diamond Home Decor</title>
+    <link rel="icon" type="image/png" href="images/logo1-removebg-preview.png" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="home.css">
+</head>
+
+<body>
+<section id="global-navbar">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+:root {
+    --gold: #D4AF37;
+    --black: #222;
+    --white: #ffffff;
+    --beige: #F5F5F0;
+}
+
+/* BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+     font-family: 'Cinzel', serif;
+}
+
+a {
+    text-decoration: none !important;
+}
+
+/* NAVBAR */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    transition: 0.35s ease;
+}
+
+.navbar.scrolled {
+    background: var(--white);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* NAV CONTAINER */
+.nav-container {
+    width: 100%;
+    padding: 0 40px;
+    height: 115px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+}
+
+/* LOGO */
+.logo-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo img {
+    height: 105px;
+    object-fit: contain;
+    transition: 0.3s ease;
+}
+
+/* MOBILE LOGO SIZE */
+@media(max-width:768px) {
+    .logo img {
+        height: 90px !important;
+    }
+}
+
+/* TITLE */
+.brand-title {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(to bottom, #c9892b, #8a4f00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    white-space: nowrap;
+    margin-top: 10px;
+}
+
+/* DESKTOP MENU */
+.nav-links {
+    display: none;
+    align-items: center;
+    gap: 3rem;
+}
+
+.nav-links a {
+    color: black;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+/* DROPDOWN */
+.dropdown {
+    position: relative;
+    cursor: pointer;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--white);
+    min-width: 200px;
+    border-top: 3px solid var(--gold);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* YELLOW BUTTON (VISIBLE DESKTOP ONLY) */
+.top-btn {
+    background: var(--gold);
+    color: var(--black);
+    border: none;
+    padding: 12px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* HIDE BUTTON IN MOBILE */
+@media(max-width:768px) {
+    .top-btn {
+        display: none !important;
+    }
+}
+
+/* MOBILE MENU BUTTON */
+.mobile-btn {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 2.2rem;
+    color: var(--gold);
+    cursor: pointer;
+}
+
+/* SIDEBAR (IMPROVED) */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 300px;
+    height: 100vh;
+    padding: 2.5rem 1.8rem;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    box-shadow: 6px 0 20px rgba(0,0,0,0.15);
+    transition: left 0.4s ease;
+    border-right: 2px solid var(--gold);
+    z-index: 1001;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+/* SIDEBAR LINKS */
+.sidebar a,
+.dropdown-btn {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+    color: var(--black);
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    letter-spacing: 0.05em;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.sidebar a:hover {
+    color: var(--gold);
+}
+
+/* SIDEBAR SUBMENU */
+.dropdown-items {
+    display: none;
+    flex-direction: column;
+    padding-left: 1rem;
+}
+
+.dropdown-items.show {
+    display: flex;
+}
+
+.arrow {
+    transition: 0.3s ease;
+}
+
+.arrow.rotate {
+    transform: rotate(90deg);
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    align-self: flex-end;
+    cursor: pointer;
+    color: var(--black);
+}
+
+/* DARK OVERLAY */
+.overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.55);
+    display: none;
+    z-index: 1000;
+}
+
+.overlay.active {
+    display: block;
+}
+
+/* RESPONSIVE — DESKTOP */
+@media(min-width:768px) {
+    .nav-links {
+        display: flex;
+    }
+    .mobile-btn {
+        display: none;
+    }
+    .sidebar {
+        display: none;
+    }
+}
+</style>
+
+    <!-- NAV HTML -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+
+            <!-- LOGO + MARATHI TEXT -->
+            <div class="logo-title-wrap">
+                <a href="index.html" class="logo">
+                    <img src="images/logo1-removebg-preview.png" alt="Logo">
+                </a>
+
+                <h2 class="brand-title">डायमंड होम डेकॉर</h2>
+            </div>
+
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+
+                <div class="dropdown">
+                    <a href="product.html" class="drop-btn"style="color: var(--gold) !important;">Products</a>
+                    <div class="dropdown-content">
+                        <a href="mattress.html">Mattress</a>
+                        <a href="curtains.html">Curtains</a>
+                        <a href="sofa.html">Sofa</a>
+                        <a href="wallpaper.html">Wallpaper</a>
+                        <a href="carpet.html">Carpet</a>
+                        <a href="bed-cushion.html">Bed Cushion</a>
+                        <a href="pillows.html">Pillows</a>
+                    </div>
+                </div>
+
+                <a href="gallery.html" >Gallery</a>
+                <a href="contact.html">Contact</a>
+            </div>
+
+            <button class="top-btn" onclick="window.open('https://wa.me/919595224171', '_blank')">
+                Schedule visit
+            </button>
+
+            <button class="mobile-btn" id="menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar" id="sidebar">
+
+        <button class="close-btn" id="close-btn">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+
+        <div class="dropdown-btn" id="products-toggle">
+            Products
+            <i class="fa-solid fa-chevron-right arrow" id="arrow"></i>
+        </div>
+
+        <div class="dropdown-items" id="products-menu">
+            <a href="mattress.html">Mattress</a>
+            <a href="curtains.html">Curtains</a>
+            <a href="sofa.html">Sofa</a>
+            <a href="wallpaper.html">Wallpaper</a>
+            <a href="carpet.html">Carpet</a>
+            <a href="bed-cushion.html">Bed Cushion</a>
+            <a href="pillows.html">Pillows</a>
+        </div>
+
+        <a href="gallery.html">Gallery</a>
+        <a href="contact.html">Contact</a>
+
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- JS -->
+    <script>
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        const menuBtn = document.getElementById("menu-btn");
+        const closeBtn = document.getElementById("close-btn");
+        const productsToggle = document.getElementById("products-toggle");
+        const productsMenu = document.getElementById("products-menu");
+        const arrow = document.getElementById("arrow");
+
+        window.addEventListener("scroll", () => {
+            document.getElementById("navbar")
+                .classList.toggle("scrolled", window.scrollY > 50);
+        });
+
+        menuBtn.addEventListener("click", () => {
+            sidebar.classList.add("active");
+            overlay.classList.add("active");
+        });
+
+        closeBtn.addEventListener("click", closeSidebar);
+        overlay.addEventListener("click", closeSidebar);
+
+        function closeSidebar() {
+            sidebar.classList.remove("active");
+            overlay.classList.remove("active");
+        }
+
+        productsToggle.addEventListener("click", () => {
+            productsMenu.classList.toggle("show");
+            arrow.classList.toggle("rotate");
+        });
+    </script>
+
+</section>
+
+
+
+
+    <!-- Hero Section -->
+    <header class="product-hero"
+        style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('images/product_img/curtin_05.jpg');">
+        <div class="container reveal">
+            <h1 class="hero-title">Designer Curtains</h1>
+            <p class="hero-desc">Elevate your windows with our premium collection of fabrics and styles.</p>
+        </div>
+    </header>
+
+    <!-- Product Grid -->
+<section id="curtain-gallery" style="padding:80px 0; background:#ffffff; font-family:'Lato', sans-serif;">
+
+<!-- ==============================
+     INLINE CSS FOR THIS SECTION
+================================= -->
+<style>
+    #curtain-gallery .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    #curtain-gallery .product-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #fff;
+        transition: 0.3s ease;
+    }
+
+    #curtain-gallery .product-img {
+        width: 100%;
+        height: 350px;
+        object-fit: cover;
+        transition: 0.4s ease;
+    }
+
+    #curtain-gallery .hover-box {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+        opacity: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: 0.3s ease;
+    }
+
+    #curtain-gallery .hover-box a {
+        background: #d4af37;
+        color: #000;
+        padding: 14px 32px;
+        font-weight: 700;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    #curtain-gallery .product-card:hover .hover-box {
+        opacity: 1;
+    }
+
+    #curtain-gallery .product-card:hover .product-img {
+        transform: scale(1.08);
+    }
+</style>
+
+<div style="width:90%; max-width:1300px; margin:auto;">
+
+    <!-- Heading -->
+    <div style="text-align:center; margin-bottom:60px;">
+        <span style="
+            font-size:14px;
+            letter-spacing:4px;
+            color:#d4af37;
+            font-weight:700;
+            text-transform:uppercase;
+        ">Curtains & Fabrics</span>
+
+        <h2 style="
+            font-family: 'Cinzel', serif; 
+            font-size:42px;
+            color:#1a1a1a;
+            margin-top:10px;
+        ">
+            Elegant Curtains Collection
+        </h2>
+
+        <p style="
+            max-width:650px;
+            margin:auto;
+                  font-family: 'Montserrat', sans-serif; 
+            font-size:16px;
+            color:#555;
+            line-height:1.7;
+            margin-top:10px;
+        ">
+            Discover our premium range of luxurious curtains crafted to enhance your interior spaces with elegance and style.
+        </p>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid">
+
+        <!-- Image 1 -->
+        <div class="product-card">
+            <img src="images/product_img/curtin_01.jpg" alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+        <!-- Image 2 -->
+        <div class="product-card">
+            <img src="images/product_img/curtin_02.jpg" alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+        <!-- Image 3 -->
+        <div class="product-card">
+            <img src="images/product_img/curtin_03.jpg" alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+        <!-- Image 4 -->
+        <div class="product-card">
+            <img src="images/product_img/curtin_04.jpg" alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+        <!-- Image 5 -->
+        <div class="product-card">
+            <img src="images/product_img/curtin_05.jpg "alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+
+         <!-- Image 6 -->
+        <div class="product-card">
+            <img src="product_img/img_2.jpeg "alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+         <!-- Image 7 -->
+        <div class="product-card">
+            <img src="product_img/img_4.jpeg "alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+
+
+         <!-- Image 8 -->
+        <div class="product-card">
+            <img src="product_img/img_1.jpeg"alt="" class="product-img">
+            <div class="hover-box"><a href="contact.html">Enquire Now</a></div>
+        </div>
+    
+
+    </div>
+
+</div>
+
+</section>
+
+
+    <!-- Footer -->
+<section id="footer-section" style="width:100%; display:block;">
+
+<!-- =======================
+      FOOTER (INLINE CSS)
+=========================== -->
+<footer style="background:#111; color:#fff; padding:70px 0 0;  font-family: 'Cinzel', serif; ">
+
+  <div style="width:90%; max-width:1400px; margin:auto;">
+
+    <!-- Gold Line -->
+    <div style="
+      width:100%;
+      height:2px;
+      background:linear-gradient(90deg, #d4af37, #f9e6a7, #d4af37);
+      margin-bottom:40px;
+    "></div>
+
+    <!-- GRID -->
+    <div class="footer-grid" style="
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:40px;
+    ">
+
+      <!-- BRAND -->
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; transform:translateY(-10px); justify-content:flex-start;">
+          <img 
+            src="images/logo1-removebg-preview.png"
+            alt="Diamond Logo"
+            style="width:160px; height:auto;"
+          >
+        </div>
+
+        <p style="
+          font-size:16px;
+          color:#ccc;
+          line-height:1.6;
+          margin-top:15px;
+        ">
+          Setting the benchmark for luxury interiors — where artistry, comfort,
+          and elegance blend seamlessly.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div>
+        <div style="
+          font-size:20px;
+          font-weight:700;
+          color:#d4af37;
+          margin-bottom:15px;
+          letter-spacing:1px;
+        ">QUICK LINKS</div>
+
+        <ul style="padding:0; margin:0;">
+          <li style="list-style:none; margin:10px 0;">
+            <a href="./index.html" style="text-decoration:none; color:#eee; font-size:16px;">Home</a>
+          </li>
+          <li style="list-style:none; margin:10px 0;">
+            <a href="./about.html" style="text-decoration:none; color:#eee; font-size:16px;">About Us</a>
+          </li>
+          <li style="list-style:none; margin:10px 0;">
+            <a href="./product.html" style="text-decoration:none; color:#eee; font-size:16px;">Products</a>
+          </li>
+          <li style="list-style:none; margin:10px 0;">
+            <a href="./gallery.html" style="text-decoration:none; color:#eee; font-size:16px;">Gallery</a>
+          </li>
+          <li style="list-style:none; margin:10px 0;">
+            <a href="./contact.html" style="text-decoration:none; color:#eee; font-size:16px;">Contact Us</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div>
+        <div style="
+          font-size:20px;
+          font-weight:700;
+          color:#d4af37;
+          margin-bottom:15px;
+          letter-spacing:1px;
+        ">CONTACT</div>
+
+        <ul style="padding:0; margin:0;">
+          <li style="list-style:none; margin:10px 0; color:#ccc; line-height:1.5;">
+            <i class="fa-solid fa-location-dot" style="color:#d4af37; margin-right:10px;"></i>
+            Shop No. 105, Amrut Goyal Ganga,<br>Near Shorba Hotel, Manik Bagh,<br>Sinhagad Road, Pune 51
+          </li>
+
+          <li style="list-style:none; margin:10px 0; color:#ccc;">
+            <i class="fa-solid fa-phone" style="color:#d4af37; margin-right:10px;"></i>
+            +919595224171 / +919965513513
+          </li>
+
+          <li style="list-style:none; margin:10px 0; color:#ccc; line-height:1.5;">
+            <i class="fa-solid fa-envelope" style="color:#d4af37; margin-right:10px;"></i>
+            shashank.diamond1234@gmail.com
+          </li>
+        </ul>
+
+<div style="display:flex; gap:12px; margin-top:15px;">
+
+  <a href="https://www.instagram.com/diamond_home_decor18/?igsh=djM4M29kZHhsY2J3#" target="_blank">
+    <img src="images/gallery/Instagram_icon.png.webp" 
+         style="width:32px; height:32px; cursor:pointer;">
+  </a>
+
+  <a href="https://www.facebook.com/share/1DQPhNXkcb/" target="_blank">
+    <img src="images/gallery/facebook.webp" 
+         style="width:32px; height:32px; cursor:pointer;">
+  </a>
+
+</div>
+
+      </div>
+
+      <!-- EXTRA -->
+      <div>
+        <div style="
+          font-size:20px;
+          font-weight:700;
+          color:#d4af37;
+          margin-bottom:15px;
+          letter-spacing:1px;
+        ">OUR WORLD</div>
+
+        <p style="color:#ccc; font-size:17px; line-height:1.6;">
+          Discover handcrafted luxury, curated pieces, and timeless designs
+          that elevate your living spaces.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- FOOTER BOTTOM -->
+    <div style="
+      margin-top:50px;
+      border-top:1px solid #333;
+      padding:20px 0;
+      text-align:center;
+      font-size:14px;
+      color:#bbb;
+    ">
+      © 2025 DIAMOND HOME DECOR. ALL RIGHTS RESERVED.<br>
+      DESIGNED & DEVELOPED BY 
+      <a href="https://dwi4u.com/index.html" target="_blank" style="color:#d4af37; text-decoration:none;">DW INNOVATION PVT. LTD.</a>
+    </div>
+
+  </div>
+
+  <!-- MOBILE RESPONSIVE CSS -->
+  <style>
+    @media(max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 30px !important;
+      }
+    }
+
+    @media(max-width: 600px) {
+      .footer-grid {
+        grid-template-columns: 1fr !important;
+        text-align: center !important;
+      }
+
+      .footer-grid img {
+        margin: auto !important;
+      }
+
+      .footer-grid ul li {
+        text-align: center !important;
+      }
+
+      .footer-grid ul li a {
+        font-size: 18px !important;
+      }
+
+      .footer-grid div {
+        margin-bottom: 10px !important;
+      }
+
+      .footer-grid p {
+        text-align: center !important;
+      }
+    }
+  </style>
+
+</footer>
+
+
+<!-- RESPONSIVE CSS INSIDE SECTION -->
+<style>
+  #footer-section .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+
+  @media (max-width: 900px) {
+    #footer-section .footer-grid {
+      grid-template-columns: 1fr 1fr !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    #footer-section .footer-grid {
+      grid-template-columns: 1fr !important;
+      text-align: center !important;
+    }
+  }
+</style>
+
+</section>
+    <!-- WhatsApp Floating Button -->
+ <a href="https://wa.me/919595224171" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="home.js"></script>
+</body>
+
+</html>
